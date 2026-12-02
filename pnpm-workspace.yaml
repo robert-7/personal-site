@@ -29,10 +29,10 @@ overrides:
   # (DoS). Pulled in transitively via postcss. Force the patch; capped <4 to respect
   # postcss's declared ^3.3.x range.
   nanoid: ">=3.3.18 <4"
-  # fast-uri <3.1.6 has host-confusion advisories (backslash authority introducer fixed
-  # in 3.1.5; further host-confusion variants fixed in 3.1.6, Dependabot alerts #23-#26).
-  # Transitive via @astrojs/check. Force the patch; capped <4.
-  fast-uri: ">=3.1.6 <4"
+  # fast-uri <3.1.9 has further advisories beyond the 3.1.6 host-confusion fixes
+  # (GHSA-w74x-v6f9-j3xg, GHSA-xhq7-xmqj-769h, GHSA-wjr9-j795-jxcr, GHSA-333x-w4r6-6crp;
+  # Dependabot alerts #45-#48). Transitive via @astrojs/check. Force the patch; capped <4.
+  fast-uri: ">=3.1.9 <4"
   # postcss <=8.5.17 has GHSA path traversal in previous source map auto-loading
   # (sourceMappingURL) leading to arbitrary .map file disclosure; fixed in 8.5.18.
   # Pulled in transitively via @tailwindcss/vite, astro, and eslint-plugin-astro.
@@ -54,6 +54,12 @@ overrides:
   # version existed when the advisory was filed; 4.3.0 (released 2026-10-04) fixes it.
   # Pulled in transitively via @astrojs/check / vscode-* tooling. Force the patch.
   http-cache-semantics: ">=4.3.0"
+  # minimatch <11.0.1 has GHSA-g3hv-75wg-m249 (Dependabot alert #57). Pulled in
+  # transitively via eslint > @eslint/config-array. Force the patch; capped <12.
+  minimatch: ">=11.0.1 <12"
+  # postcss-selector-parser <7.1.6 has GHSA-rj75-hqrm-r3gf (Dependabot alert #52).
+  # Pulled in transitively via eslint-plugin-astro. Force the patch; capped <8.
+  postcss-selector-parser: ">=7.1.6 <8"
 
 # ── Supply chain security ─────────────────────────────────────────────────────
 
