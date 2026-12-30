@@ -56,7 +56,11 @@ overrides:
   http-cache-semantics: ">=4.3.0"
   # minimatch <11.0.1 has GHSA-g3hv-75wg-m249 (Dependabot alert #57). Pulled in
   # transitively via eslint > @eslint/config-array. Force the patch; capped <12.
-  minimatch: ">=11.0.1 <12"
+  # GHSA-3924-r96c-gp9w is fixed in 11.0.10. Keep the 7-day release-age policy.
+  minimatch: ">=11.0.10 <12"
+  # GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f:
+  # Windows argument/command injection; the complete 7.x fix is 7.1.1.
+  cross-spawn: ">=7.1.1 <8"
   # postcss-selector-parser <7.1.6 has GHSA-rj75-hqrm-r3gf (Dependabot alert #52).
   # Pulled in transitively via eslint-plugin-astro. Force the patch; capped <8.
   postcss-selector-parser: ">=7.1.6 <8"
